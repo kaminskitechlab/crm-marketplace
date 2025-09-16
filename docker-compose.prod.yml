@@ -1,0 +1,65 @@
+version: '3.8'
+
+# Production overrides for docker-compose.yml
+# Use this file for production deployment
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+
+  api-gateway:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  auth-service:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  real-estate-service:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  automotive-service:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  crm-service:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  marketplace-service:
+    environment:
+      - PYTHON_ENV=production
+      - DEBUG=false
+    restart: unless-stopped
+
+  postgres:
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-crm_marketplace}
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-password}
+
+  redis:
+    restart: unless-stopped
+
+  rabbitmq:
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER:-admin}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASSWORD:-password}

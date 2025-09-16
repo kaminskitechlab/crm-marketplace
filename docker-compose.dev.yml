@@ -1,0 +1,60 @@
+version: '3.8'
+
+# Development overrides for docker-compose.yml
+# Use this file for development with live reloading and debugging
+
+services:
+  frontend:
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - REACT_APP_API_URL=http://localhost:8000
+
+  api-gateway:
+    volumes:
+      - ./api-gateway:/app
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
+
+  auth-service:
+    volumes:
+      - ./auth-service:/app
+      - ./shared-models:/app/shared_models
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
+
+  real-estate-service:
+    volumes:
+      - ./real-estate-service:/app
+      - ./shared-models:/app/shared_models
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
+
+  automotive-service:
+    volumes:
+      - ./automotive-service:/app
+      - ./shared-models:/app/shared_models
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
+
+  crm-service:
+    volumes:
+      - ./crm-service:/app
+      - ./shared-models:/app/shared_models
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
+
+  marketplace-service:
+    volumes:
+      - ./marketplace-service:/app
+      - ./shared-models:/app/shared_models
+    environment:
+      - PYTHON_ENV=development
+      - DEBUG=true
